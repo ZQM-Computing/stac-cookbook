@@ -15,6 +15,10 @@
 
 A **SpatioTemporal Asset Catalog (STAC) cookbook** for geospatial data discovery and imagery metadata. Learn to create catalogs, collections, and items; validate STAC metadata; explore search APIs; and connect asset records to DuckDB analytics and Cloud Optimized GeoTIFF (COG) assets. Intended for geospatial data engineers and remote-sensing developers; examples are reproducible patterns and do not imply a live or hosted catalog.
 
+## GIS consulting
+
+These patterns come from real client work. Alex Zelenski — a GIS consultant in New Smyrna Beach, Florida, operating as ZQM Computing — offers PostGIS/QGIS development, spatial ETL, parcel wetland and flood screening, and workflow QA for engineering and environmental teams in Volusia County and beyond. Learn more: https://zqmlabs.com/computing/gis-consulting-new-smyrna-beach/
+
 ## Repository role and status
 
 **Status:** Active, public.
