@@ -101,13 +101,14 @@ stac-cookbook/
 For local validation, install the configured tools and run:
 
 ```bash
-python -m pip install pytest ruff
+python -m pip install -r requirements-test.txt
+python -m pip install ruff
 python -m ruff check examples tests
 python -m ruff format --check examples tests
 python -m pytest -q
 ```
 
-The Python CI job runs the same Ruff checks and pytest suite for code changes. The separate documentation job checks repository metadata and documentation. Markdown-only changes are excluded from the general CI workflow; prose lint runs through its own workflow.
+`requirements-test.txt` installs pytest, PySTAC with validation support, and Rasterio—the dependencies imported by the test suite. The Python CI job installs this file and runs the same Ruff checks and pytest suite for code changes. The separate documentation job checks repository metadata and documentation. Markdown-only changes are excluded from the general CI workflow; prose lint runs through its own workflow.
 
 ## Roadmap
 
