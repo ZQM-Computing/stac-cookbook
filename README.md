@@ -116,6 +116,12 @@ python -m pytest -q
 - Collection-level summaries and range summaries
 - Webhook/event-driven catalog updates
 
+
+## Coordinate reference systems and spatial semantics
+
+STAC Item geometry and bbox examples use longitude/latitude coordinates in WGS 84 longitude-first order (OGC:CRS84 semantics); the raster pipeline explicitly writes EPSG:4326 and records `proj:epsg: 4326`. STAC spatial extents and search bbox parameters are geographic degrees, not projected metres. The simple example API performs a basic bbox overlap comparison; it is not a full STAC API implementation or a reprojection engine. Reproject explicitly before distance, area, or engineering calculations that require projected units.
+
+
 ## Data provenance and licensing
 
 The self-contained catalog and item fixtures are synthetic. The local COG example creates a real file from a generated raster fixture; it is not an authoritative Earth-observation product or evidence of a live imagery archive. When adapting examples to external assets, retain provider, item/collection IDs, acquisition time, source license, asset checksum, CRS, and processing lineage. Repository code is MIT-licensed; STAC specifications, libraries, external imagery, and provider APIs retain their own terms.
@@ -126,7 +132,7 @@ The cookbook validates catalog structure, metadata, local asset links, and selec
 
 ## Security
 
-Treat STAC item metadata, asset hrefs, remote URLs, and local paths as untrusted. Validate allowed schemes and hosts before fetching assets; avoid embedding credentials or signed URLs in committed catalogs. Do not publish private collection metadata or location-sensitive assets without source-rights and privacy review. Keep API credentials out of Git and local example artifacts.
+Treat STAC item metadata, asset hrefs, remote URLs, and local paths as untrusted. The simple FastAPI example binds to `0.0.0.0:8000` when run as a script; use it only as a local demo and do not expose it to an untrusted network. It has no authentication or authorization. Validate allowed schemes and hosts before fetching assets; avoid embedding credentials or signed URLs in committed catalogs. Do not publish private collection metadata or location-sensitive assets without source-rights and privacy review. Keep API credentials out of Git and local example artifacts.
 
 ## Relationships
 
