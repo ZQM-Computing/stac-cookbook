@@ -116,6 +116,28 @@ python -m pytest -q
 - Collection-level summaries and range summaries
 - Webhook/event-driven catalog updates
 
+## Data provenance and licensing
+
+The self-contained catalog and item fixtures are synthetic. The local COG example creates a real file from a generated raster fixture; it is not an authoritative Earth-observation product or evidence of a live imagery archive. When adapting examples to external assets, retain provider, item/collection IDs, acquisition time, source license, asset checksum, CRS, and processing lineage. Repository code is MIT-licensed; STAC specifications, libraries, external imagery, and provider APIs retain their own terms.
+
+## Performance and operational limits
+
+The cookbook validates catalog structure, metadata, local asset links, and selected API patterns on bounded examples. It does not benchmark catalog search at scale, object-store throughput, remote asset availability, or multi-tenant STAC API performance. Indexing and search behavior depend on catalog size, queryables, backend, storage, and service configuration. No hosted catalog or production availability is implied.
+
+## Security
+
+Treat STAC item metadata, asset hrefs, remote URLs, and local paths as untrusted. Validate allowed schemes and hosts before fetching assets; avoid embedding credentials or signed URLs in committed catalogs. Do not publish private collection metadata or location-sensitive assets without source-rights and privacy review. Keep API credentials out of Git and local example artifacts.
+
+## Relationships
+
+- **Raster assets:** [COG cookbook](https://github.com/ZQM-Computing/cog-cookbook) documents the raster assets referenced by STAC items.
+- **Columnar analysis:** [GeoParquet cookbook](https://github.com/ZQM-Computing/geoparquet-cookbook) and [DuckDB Spatial cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) cover adjacent analytical formats and queries.
+- **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is a documentation index, not a runtime dependency.
+
+## Maintenance
+
+Maintained independently by ZQM Computing. Package metadata requires Python 3.11+; the configured CI workflow tests Python 3.12 on the self-hosted Linux runner with Ruff and pytest. Current workflow results apply to the exact tested commit. Markdown-only changes are excluded by workflow path filters.
+
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/ZQM-Computing/stac-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
