@@ -14,6 +14,7 @@ python -m pip install "pystac>=1.9" "rasterio>=1.3"
 ```
 
 Windows PowerShell:
+
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
