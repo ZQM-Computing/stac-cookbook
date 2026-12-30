@@ -15,7 +15,14 @@
 
 A **SpatioTemporal Asset Catalog (STAC) cookbook** for geospatial data discovery and imagery metadata. Learn to create catalogs, collections, and items; validate STAC metadata; explore search APIs; and connect asset records to DuckDB analytics and Cloud Optimized GeoTIFF (COG) assets. Intended for geospatial data engineers and remote-sensing developers; examples are reproducible patterns and do not imply a live or hosted catalog.
 
-## Repository role and status
+
+## Purpose and scope
+
+### Who this is for
+
+Earth observation engineers, satellite imagery analysts, and geospatial data engineers. STAC (SpatioTemporal Asset Catalog) is how modern imagery archives describe themselves; these patterns cover the full lifecycle from catalog creation to API serving.
+
+## Status
 
 **Status:** Active, public.
 
@@ -25,9 +32,9 @@ A **SpatioTemporal Asset Catalog (STAC) cookbook** for geospatial data discovery
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification.
 
-## Who this is for
+## Installation
 
-Earth observation engineers, satellite imagery analysts, and geospatial data engineers. STAC (SpatioTemporal Asset Catalog) is how modern imagery archives describe themselves; these patterns cover the full lifecycle from catalog creation to API serving.
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
 
 ## Prerequisites
 
@@ -39,6 +46,8 @@ pip install pystac rasterio
 ```
 
 The COG pipeline also requires a Rasterio/GDAL build with the GDAL `COG` driver. The example checks `IMAGE_STRUCTURE:LAYOUT=COG` and exits with an actionable error if that driver is unavailable; a tiled GeoTIFF is not treated as a verified COG.
+
+No package installation — clone the repository; the examples are standalone scripts (pyproject.toml carries metadata and tool configuration only, there is no installable package). Install just the dependencies for the pattern you are running — see Prerequisites above.
 
 ## Quickstart
 
@@ -55,7 +64,9 @@ python examples/08-stac-cog-pipeline/run.py
 uvicorn examples/10-stac-api-server/run:app --reload
 ```
 
-## Usage
+## Examples / Patterns
+
+### Usage
 
 Each pattern is a self-contained, runnable example. Start from the
 [Quickstart](#quickstart), then open any entry in the [Patterns](#patterns)
@@ -63,7 +74,7 @@ list and run it end to end. Copy the pattern into your own project and
 swap in your data — the patterns are reference implementations, not a
 package to install.
 
-## Patterns
+### Patterns
 
 | # | Example | What it demonstrates |
 |---|---------|----------------------|
@@ -81,7 +92,7 @@ package to install.
 | 12 | `12-stac-games` | Cataloging non-EO assets with STAC (worked example: game assets) |
 | 13 | `13-stac-asset-integrity` | Verify local asset href resolution, `file:size`, and SHA-256 multihash metadata offline |
 
-## Repository layout
+### Repository layout
 
 ```text
 stac-cookbook/
@@ -98,28 +109,53 @@ stac-cookbook/
 
 ## Validation
 
+### Validation
+
 For local validation, install the configured tools and run:
 
 ```bash
-python -m pip install pytest ruff
+python -m pip install -r requirements-test.txt
+python -m pip install ruff
 python -m ruff check examples tests
 python -m ruff format --check examples tests
 python -m pytest -q
 ```
 
-The Python CI job runs the same Ruff checks and pytest suite for code changes. The separate documentation job checks repository metadata and documentation. Markdown-only changes are excluded from the general CI workflow; prose lint runs through its own workflow.
+`requirements-test.txt` installs pytest, PySTAC with validation support, and Rasterio—the dependencies imported by the test suite. The Python CI job installs this file and runs the same Ruff checks and pytest suite for code changes. The separate documentation job checks repository metadata and documentation. Markdown-only changes are excluded from the general CI workflow; prose lint runs through its own workflow.
 
-## Roadmap
+### Documentation and validation
 
-- STAC API client patterns (`pystac-client` queries, pagination)
-- Collection-level summaries and range summaries
-- Webhook/event-driven catalog updates
+For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
 
-## Contributing
+The configured CI workflow is the source of truth for automated checks. A passing workflow establishes only that its checks passed for that commit; it does not certify production deployment or prove that every dependency and operating environment was covered.
 
-See [CONTRIBUTING.md](https://github.com/ZQM-Computing/stac-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
+## Coordinate reference systems and spatial semantics
 
-## Related repositories
+STAC Item geometry and bbox examples use longitude/latitude coordinates in WGS 84 longitude-first order (OGC:CRS84 semantics); the raster pipeline explicitly writes EPSG:4326 and records `proj:epsg: 4326`. STAC spatial extents and search bbox parameters are geographic degrees, not projected metres. The simple example API performs a basic bbox overlap comparison; it is not a full STAC API implementation or a reprojection engine. Reproject explicitly before distance, area, or engineering calculations that require projected units.
+
+## Data provenance and licensing
+
+The self-contained catalog and item fixtures are synthetic. The local COG example creates a real file from a generated raster fixture; it is not an authoritative Earth-observation product or evidence of a live imagery archive. When adapting examples to external assets, retain provider, item/collection IDs, acquisition time, source license, asset checksum, CRS, and processing lineage. Repository code is MIT-licensed; STAC specifications, libraries, external imagery, and provider APIs retain their own terms.
+
+## Performance and operational limits
+
+### Performance and operational limits
+
+The cookbook validates catalog structure, metadata, local asset links, and selected API patterns on bounded examples. It does not benchmark catalog search at scale, object-store throughput, remote asset availability, or multi-tenant STAC API performance. Indexing and search behavior depend on catalog size, queryables, backend, storage, and service configuration. No hosted catalog or production availability is implied.
+
+## Security
+
+Treat STAC item metadata, asset hrefs, remote URLs, and local paths as untrusted. The simple FastAPI example binds to `0.0.0.0:8000` when run as a script; use it only as a local demo and do not expose it to an untrusted network. It has no authentication or authorization. Validate allowed schemes and hosts before fetching assets; avoid embedding credentials or signed URLs in committed catalogs. Do not publish private collection metadata or location-sensitive assets without source-rights and privacy review. Keep API credentials out of Git and local example artifacts.
+
+## Relationships
+
+### Relationships
+
+- **Raster assets:** [COG cookbook](https://github.com/ZQM-Computing/cog-cookbook) documents the raster assets referenced by STAC items.
+- **Columnar analysis:** [GeoParquet cookbook](https://github.com/ZQM-Computing/geoparquet-cookbook) and [DuckDB Spatial cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) cover adjacent analytical formats and queries.
+- **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is a documentation index, not a runtime dependency.
+
+### Related repositories
 
 - [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) — PostGIS SQL examples: spatial indexing, joins & KNN, SRID management, vector tiles, data quality, partitioning
 - [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) — DuckDB Spatial patterns for analytical geospatial SQL: GeoParquet, spatial joins, KNN, H3 aggregation — no server required
@@ -136,15 +172,21 @@ See [CONTRIBUTING.md](https://github.com/ZQM-Computing/stac-cookbook/blob/main/C
 - [proxmox-ceph-operations](https://github.com/ZQM-Computing/proxmox-ceph-operations) — Proxmox VE + Ceph operations runbooks: health checks, backup discipline, OSD replacement, upgrade checklists
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for ZQM Computing geospatial cookbooks
 
-## Documentation and validation
+## Maintenance
 
-For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
+### Maintenance
 
-The configured CI workflow is the source of truth for automated checks. A passing workflow establishes only that its checks passed for that commit; it does not certify production deployment or prove that every dependency and operating environment was covered.
+Maintained independently by ZQM Computing. Package metadata requires Python 3.11+; the configured CI workflow tests Python 3.12 on the self-hosted Linux runner with Ruff and pytest. Current workflow results apply to the exact tested commit. Markdown-only changes are excluded by workflow path filters.
 
-## Installation
+### Roadmap
 
-No package installation — clone the repository; the examples are standalone scripts (pyproject.toml carries metadata and tool configuration only, there is no installable package). Install just the dependencies for the pattern you are running — see Prerequisites above.
+- STAC API client patterns (`pystac-client` queries, pagination)
+- Collection-level summaries and range summaries
+- Webhook/event-driven catalog updates
+
+## Contributing
+
+See [CONTRIBUTING.md](https://github.com/ZQM-Computing/stac-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
 ## License
 
