@@ -15,7 +15,6 @@
 
 A **SpatioTemporal Asset Catalog (STAC) cookbook** for geospatial data discovery and imagery metadata. Learn to create catalogs, collections, and items; validate STAC metadata; explore search APIs; and connect asset records to DuckDB analytics and Cloud Optimized GeoTIFF (COG) assets. Intended for geospatial data engineers and remote-sensing developers; examples are reproducible patterns and do not imply a live or hosted catalog.
 
-
 ## Purpose and scope
 
 ### Who this is for
@@ -109,8 +108,6 @@ stac-cookbook/
 
 ## Validation
 
-### Validation
-
 For local validation, install the configured tools and run:
 
 ```bash
@@ -139,8 +136,6 @@ The self-contained catalog and item fixtures are synthetic. The local COG exampl
 
 ## Performance and operational limits
 
-### Performance and operational limits
-
 The cookbook validates catalog structure, metadata, local asset links, and selected API patterns on bounded examples. It does not benchmark catalog search at scale, object-store throughput, remote asset availability, or multi-tenant STAC API performance. Indexing and search behavior depend on catalog size, queryables, backend, storage, and service configuration. No hosted catalog or production availability is implied.
 
 ## Security
@@ -148,8 +143,6 @@ The cookbook validates catalog structure, metadata, local asset links, and selec
 Treat STAC item metadata, asset hrefs, remote URLs, and local paths as untrusted. The simple FastAPI example binds to `0.0.0.0:8000` when run as a script; use it only as a local demo and do not expose it to an untrusted network. It has no authentication or authorization. Validate allowed schemes and hosts before fetching assets; avoid embedding credentials or signed URLs in committed catalogs. Do not publish private collection metadata or location-sensitive assets without source-rights and privacy review. Keep API credentials out of Git and local example artifacts.
 
 ## Relationships
-
-### Relationships
 
 - **Raster assets:** [COG cookbook](https://github.com/ZQM-Computing/cog-cookbook) documents the raster assets referenced by STAC items.
 - **Columnar analysis:** [GeoParquet cookbook](https://github.com/ZQM-Computing/geoparquet-cookbook) and [DuckDB Spatial cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) cover adjacent analytical formats and queries.
@@ -173,8 +166,6 @@ Treat STAC item metadata, asset hrefs, remote URLs, and local paths as untrusted
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for ZQM Computing geospatial cookbooks
 
 ## Maintenance
-
-### Maintenance
 
 Maintained independently by ZQM Computing. Package metadata requires Python 3.11+; the configured CI workflow tests Python 3.12 on the self-hosted Linux runner with Ruff and pytest. Current workflow results apply to the exact tested commit. Markdown-only changes are excluded by workflow path filters.
 
